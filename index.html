@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Interactiva · Semana 17 · La Defensa · IEFPI</title>
+<meta name="description" content="Guía interactiva de preparación para la Semana 17 del Diplomado 023-26 IEFPI: la defensa del Proyecto Integrador Final ante el comité directivo simulado." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --azul: #1F4E79;
+  --azul-dk: #0F2A55;
+  --azul-deep: #081B3D;
+  --mid: #2E75B6;
+  --ltblue: #D5E3F0;
+  --cream: #EBF3FA;
+  --paper: #F4EEE2;
+  --paper-warm: #F8F2E4;
+  --green: #E2EFDA;
+  --green-dk: #385723;
+  --green-deep: #1F3D14;
+  --amber: #FFF2CC;
+  --amber-dk: #B5641E;
+  --amber-deep: #7A4310;
+  --red-bg: #FCE4DC;
+  --red-dk: #9C2B22;
+  --red-soft: #E8807A;
+  --accent: #C8923D;
+  --accent-dk: #A06E1F;
+  --grey: #5F5E5A;
+  --border: #BDD0E0;
+  --purple: #5B4A8A;
+  --purple-bg: #ECE5F5;
+  --ink: #1A1B1E;
+  --ink-soft: #4A4D55;
+  --white: #FFFFFF;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31, 78, 121, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 146, 61, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(31, 78, 121, 0.03) 0%, transparent 55%),
+    #FAFAF7;
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* progress bar */
+#progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 200; background: linear-gradient(90deg, var(--accent), var(--accent-dk)); transition: width 0.15s ease-out; }
+
+/* ───── TOPBAR ───── */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(15, 42, 85, 0.15);
+}
+.topbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.topbar-brand { display: flex; align-items: center; gap: 14px; }
+.topbar-logo { height: 40px; width: auto; border-radius: 4px; }
+.topbar-text { display: flex; flex-direction: column; line-height: 1.2; }
+.topbar-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
+.topbar-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 600; color: var(--white); }
+.topbar-cta { display: flex; gap: 16px; font-size: 13px; }
+.topbar-cta a { color: var(--ltblue); text-decoration: none; padding: 6px 12px; border-radius: 4px; transition: all 0.2s ease; font-weight: 500; }
+.topbar-cta a:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); }
+.topbar-cta a.primary { background: var(--accent); color: var(--azul-dk); font-weight: 600; }
+.topbar-cta a.primary:hover { background: #D9A655; color: var(--azul-deep); }
+
+/* ───── HERO ───── */
+.hero { max-width: var(--max-w); margin: 0 auto; padding: 80px 32px 56px; position: relative; }
+.hero::before {
+  content: "17";
+  position: absolute; top: 28px; right: 32px;
+  font-family: 'Fraunces', serif; font-size: 300px; font-weight: 300;
+  color: var(--azul-dk); opacity: 0.04; line-height: 1; pointer-events: none; letter-spacing: -0.05em;
+}
+.hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--accent-dk); text-transform: uppercase; font-weight: 600; margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
+.hero-eyebrow::after { content: ""; flex: 0 0 80px; height: 1px; background: var(--accent); }
+.hero-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.025em; color: var(--azul-dk); margin-bottom: 28px; max-width: 920px; }
+.hero-title em { font-style: italic; font-weight: 400; color: var(--accent-dk); }
+.hero-lead { font-family: 'Fraunces', serif; font-size: clamp(18px, 2vw, 22px); font-weight: 300; line-height: 1.5; color: var(--ink-soft); max-width: 760px; letter-spacing: -0.005em; }
+.hero-meta { display: flex; gap: 32px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+.hero-meta-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.hero-meta-value { font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 600; color: var(--azul-dk); }
+
+/* clock strip */
+.clock-strip { max-width: var(--max-w); margin: 0 auto 8px; padding: 0 32px; }
+.clock-card { background: linear-gradient(135deg, var(--azul-dk), var(--azul-deep)); border-radius: 12px; padding: 26px 30px; color: var(--white); box-shadow: 0 8px 30px rgba(15,42,85,0.18); position: relative; overflow: hidden; border-left: 4px solid var(--accent); }
+.clock-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(200,146,61,0.18), transparent 70%); }
+.clock-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 600; }
+.clock-bar { display: flex; height: 50px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(213,227,240,0.2); position: relative; }
+.clock-seg { display: flex; flex-direction: column; justify-content: center; padding: 0 18px; }
+.clock-seg.pres { background: linear-gradient(180deg, #2E75B6, #1F4E79); flex: 8; }
+.clock-seg.qa { background: linear-gradient(180deg, #C8923D, #A06E1F); flex: 7; }
+.clock-seg .cs-min { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; line-height: 1; }
+.clock-seg .cs-lbl { font-size: 11.5px; opacity: 0.92; font-weight: 500; margin-top: 3px; }
+.clock-note { font-size: 13.5px; color: var(--ltblue); margin-top: 15px; line-height: 1.55; position: relative; }
+.clock-note strong { color: #E8C16A; font-weight: 600; }
+
+/* ───── LAYOUT ───── */
+.main { max-width: var(--max-w); margin: 0 auto; padding: 48px 32px 80px; display: grid; grid-template-columns: 220px 1fr; gap: 64px; align-items: start; }
+.sidenav { position: sticky; top: 100px; padding-top: 8px; }
+.sidenav-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--accent-dk); text-transform: uppercase; margin-bottom: 16px; font-weight: 600; }
+.sidenav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.sidenav-list a { display: block; font-family: 'Inter Tight', sans-serif; font-size: 13px; font-weight: 500; color: var(--ink-soft); text-decoration: none; padding: 6px 12px; border-left: 2px solid transparent; transition: all 0.2s ease; }
+.sidenav-list a:hover { color: var(--azul-dk); border-left-color: var(--accent); background: rgba(200, 146, 61, 0.05); }
+.sidenav-list a.active { color: var(--azul-dk); border-left-color: var(--azul-dk); font-weight: 600; }
+@media (max-width: 900px) { .main { grid-template-columns: 1fr; gap: 0; } .sidenav { display: none; } }
+
+.section { margin-bottom: 80px; scroll-margin-top: 100px; }
+.section-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.22em; color: var(--accent-dk); text-transform: uppercase; font-weight: 600; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 12px; }
+.section-eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: var(--accent); }
+.section-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; color: var(--azul-dk); margin-bottom: 12px; }
+.section-lead { font-family: 'Fraunces', serif; font-size: clamp(17px, 1.8vw, 20px); font-weight: 300; line-height: 1.55; color: var(--ink-soft); max-width: 720px; margin-bottom: 32px; letter-spacing: -0.005em; }
+h3.subsection { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; color: var(--azul-dk); margin-top: 40px; margin-bottom: 14px; letter-spacing: -0.015em; }
+p { margin-bottom: 16px; }
+p strong { color: var(--azul-dk); font-weight: 600; }
+em.accent { color: var(--accent-dk); font-style: italic; font-weight: 500; }
+
+/* ───── CAJAS SEMÁNTICAS ───── */
+.callout, .concept, .note, .warn, .error { padding: 22px 28px; margin: 24px 0; border-radius: 0 6px 6px 0; }
+.callout { background: var(--paper); border-left: 5px solid var(--accent); }
+.concept { background: var(--ltblue); border-left: 5px solid var(--azul); }
+.note { background: var(--green); border-left: 5px solid var(--green-dk); }
+.warn { background: var(--amber); border-left: 5px solid var(--amber-dk); }
+.error { background: var(--red-bg); border-left: 5px solid var(--red-dk); }
+.callout-title { font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 700; color: var(--azul-dk); letter-spacing: 0.01em; margin-bottom: 10px; }
+.concept .callout-title { color: var(--azul-deep); }
+.note .callout-title { color: var(--green-deep); }
+.warn .callout-title { color: var(--amber-deep); }
+.error .callout-title { color: var(--red-dk); }
+.callout p, .concept p, .note p, .warn p, .error p { margin-bottom: 10px; }
+.callout p:last-child, .concept p:last-child, .note p:last-child, .warn p:last-child, .error p:last-child { margin-bottom: 0; }
+
+/* ───── TIMELINE DE COMPONENTES ───── */
+.tl { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
+.tl-step { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: stretch; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); position: relative; transition: all 0.2s ease; }
+.tl-step:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(200,146,61,0.12); }
+.tl-step.money { border-left: 4px solid var(--accent); background: linear-gradient(105deg, var(--paper-warm), var(--white)); }
+.tl-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--azul-dk); color: var(--white); border-radius: 8px; padding: 8px; }
+.tl-step.money .tl-badge { background: var(--accent); color: var(--azul-dk); }
+.tl-badge .n { font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px; line-height: 1; }
+.tl-badge .src { font-family: 'JetBrains Mono', monospace; font-size: 7.5px; letter-spacing: 0.08em; margin-top: 3px; opacity: 0.85; }
+.tl-body .tl-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; color: var(--azul-dk); margin-bottom: 3px; letter-spacing: -0.01em; }
+.tl-body .tl-desc { font-size: 13.8px; color: var(--ink-soft); line-height: 1.5; }
+.tl-pts { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; color: var(--accent-dk); background: var(--cream); padding: 2px 8px; border-radius: 10px; margin-left: 8px; white-space: nowrap; }
+
+/* ───── CHECKLIST INTERACTIVO (3 frentes) ───── */
+.cl-tabs { display: flex; gap: 6px; background: var(--paper); padding: 5px; border-radius: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.cl-tab { flex: 1; min-width: 150px; padding: 12px 16px; background: transparent; border: none; font-family: 'Inter Tight', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); cursor: pointer; border-radius: 5px; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cl-tab.active { background: var(--azul-dk); color: var(--white); }
+.cl-tab:hover:not(.active) { background: var(--white); color: var(--azul-dk); }
+.cl-tab .cl-count { font-family: 'JetBrains Mono', monospace; font-size: 11px; background: rgba(0,0,0,0.08); padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.cl-tab.active .cl-count { background: rgba(255,255,255,0.18); }
+
+.cl-panel { display: none; }
+.cl-panel.active { display: block; animation: slideIn 0.35s ease; }
+
+.cl-prog { background: var(--cream); border-radius: 6px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cl-prog-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--azul-dk); font-weight: 600; }
+.cl-prog-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; min-width: 140px; }
+.cl-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--green-dk)); transition: width 0.4s ease; }
+.cl-prog-pct { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; color: var(--azul-dk); min-width: 54px; text-align: right; }
+
+.cl-group { margin-bottom: 22px; }
+.cl-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.cl-group-pts { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--white); background: var(--accent-dk); padding: 3px 9px; border-radius: 10px; }
+.cl-group-pts.t { background: var(--azul); }
+.cl-group-pts.r { background: var(--red-dk); }
+.cl-group-head h4 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; color: var(--azul-dk); flex: 1; }
+.cl-group-mini { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-soft); }
+
+.cl-item { display: flex; align-items: flex-start; gap: 13px; padding: 13px 16px; margin-bottom: 8px; background: var(--white); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.18s ease; user-select: none; }
+.cl-item:hover { border-color: var(--accent); }
+.cl-item.done { background: var(--green); border-color: #B9D3A8; }
+.cl-box { width: 22px; height: 22px; border-radius: 5px; border: 2px solid var(--border); flex-shrink: 0; margin-top: 1px; display: grid; place-items: center; transition: all 0.16s ease; background: var(--white); }
+.cl-item.done .cl-box { background: var(--green-dk); border-color: var(--green-dk); }
+.cl-box svg { width: 12px; height: 12px; stroke: var(--white); stroke-width: 3.5; fill: none; opacity: 0; transition: opacity 0.16s ease; }
+.cl-item.done .cl-box svg { opacity: 1; }
+.cl-text { flex: 1; }
+.cl-text .ct-title { font-weight: 600; font-size: 14.5px; line-height: 1.35; color: var(--ink); }
+.cl-item.done .ct-title { color: var(--green-deep); }
+.cl-text .ct-desc { font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
+.ct-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--azul); background: var(--cream); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-top: 7px; }
+.ct-tag.crit { color: var(--red-dk); background: var(--red-bg); }
+
+.cl-banner { display: none; margin-top: 18px; padding: 18px 22px; border-radius: 6px; background: var(--green); border-left: 4px solid var(--green-dk); align-items: center; gap: 14px; }
+.cl-banner.show { display: flex; animation: slideIn 0.4s ease; }
+.cl-banner .cb-ico { font-size: 26px; }
+.cl-banner .cb-text { font-size: 14px; color: var(--green-deep); }
+.cl-banner .cb-text strong { color: var(--green-deep); }
+
+.cl-reset { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; margin-top: 16px; display: inline-block; }
+.cl-reset:hover { color: var(--red-dk); }
+
+/* ───── SIMULADOR ───── */
+.sim { background: linear-gradient(135deg, var(--azul-dk), var(--azul-deep)); border-radius: 12px; padding: 30px 32px 34px; color: var(--white); box-shadow: 0 8px 30px rgba(15,42,85,0.2); position: relative; overflow: hidden; border-left: 4px solid var(--accent); margin: 28px 0; }
+.sim::before { content: ""; position: absolute; left: -60px; bottom: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(200,146,61,0.16), transparent 70%); pointer-events: none; }
+.sim-top { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; position: relative; }
+.sim-avatar { width: 50px; height: 50px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, var(--accent), var(--accent-dk)); display: grid; place-items: center; font-size: 24px; box-shadow: 0 6px 16px -6px rgba(0,0,0,0.5); }
+.sim-who { font-family: 'Fraunces', serif; font-weight: 600; font-size: 18px; }
+.sim-role { font-size: 12px; color: var(--ltblue); opacity: 0.7; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
+.sim-controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 22px; position: relative; }
+.sim-filter { font-family: 'Inter Tight', sans-serif; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 20px; border: 1.5px solid rgba(213,227,240,0.25); background: transparent; color: var(--ltblue); transition: all 0.18s ease; }
+.sim-filter:hover { border-color: var(--accent); color: var(--white); }
+.sim-filter.active { background: var(--accent); color: var(--azul-dk); border-color: var(--accent); }
+.sim-stage { background: rgba(255,255,255,0.05); border: 1px solid rgba(213,227,240,0.15); border-radius: 8px; padding: 24px 26px; min-height: 150px; position: relative; }
+.sim-qlabel { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
+.sim-question { font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; line-height: 1.35; color: var(--white); min-height: 56px; letter-spacing: -0.01em; }
+.sim-hint { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(213,227,240,0.18); display: none; }
+.sim-hint.show { display: block; animation: slideIn 0.35s ease; }
+.sim-hint-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #9FD18A; margin-bottom: 8px; font-weight: 600; }
+.sim-hint p { font-size: 14px; color: var(--ltblue); margin: 0; line-height: 1.55; }
+.sim-hint .trap { color: var(--red-soft); font-weight: 600; }
+.sim-actions { display: flex; gap: 11px; margin-top: 22px; flex-wrap: wrap; position: relative; align-items: center; }
+.sim-btn { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; border: none; padding: 12px 22px; border-radius: 6px; transition: all 0.18s ease; display: flex; align-items: center; gap: 8px; }
+.sim-btn.primary { background: var(--accent); color: var(--azul-dk); }
+.sim-btn.primary:hover { background: #D9A655; transform: translateY(-1px); }
+.sim-btn.ghost { background: transparent; color: var(--ltblue); border: 1.5px solid rgba(213,227,240,0.25); }
+.sim-btn.ghost:hover { border-color: rgba(213,227,240,0.55); color: var(--white); }
+.sim-counter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ltblue); opacity: 0.55; margin-left: auto; }
+.sim-timer { position: absolute; top: 24px; right: 26px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px; color: var(--accent); background: rgba(0,0,0,0.25); padding: 6px 13px; border-radius: 20px; border: 1px solid rgba(200,146,61,0.35); display: flex; align-items: center; gap: 7px; }
+.sim-timer.warn { color: var(--red-soft); border-color: rgba(232,128,122,0.45); }
+.sim-timer .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ───── 5 PREGUNTAS (acordeón) ───── */
+.q5-grid { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+.q5 { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: border-color 0.18s ease; }
+.q5:hover { border-color: var(--accent); }
+.q5-head { display: flex; align-items: center; gap: 16px; padding: 17px 20px; cursor: pointer; }
+.q5-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 20px; color: var(--white); width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; background: linear-gradient(135deg, var(--azul), var(--azul-dk)); }
+.q5-q { font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 15.5px; flex: 1; line-height: 1.35; color: var(--azul-dk); }
+.q5-chev { color: var(--ink-soft); transition: transform 0.25s ease; flex-shrink: 0; }
+.q5.open .q5-chev { transform: rotate(180deg); }
+.q5-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.q5.open .q5-body { max-height: 400px; }
+.q5-inner { padding: 0 20px 20px 76px; }
+.q5-inner .a-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-dk); font-weight: 600; margin-bottom: 7px; }
+.q5-inner p { font-size: 14px; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+@media (max-width: 600px) { .q5-inner { padding-left: 20px; } }
+
+/* ───── GRID 2 ───── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } .tl-step { grid-template-columns: 56px 1fr; } }
+
+/* ───── FOOTER ───── */
+.footer { background: var(--azul-deep); color: var(--ltblue); padding: 56px 0 32px; border-top: 4px solid var(--accent); }
+.footer-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+@media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+.footer-brand-row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.footer-logo { height: 56px; border-radius: 6px; }
+.footer-brand-text { display: flex; flex-direction: column; }
+.footer-brand-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: var(--white); letter-spacing: -0.01em; line-height: 1.2; }
+.footer-brand-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--accent); margin-top: 4px; text-transform: uppercase; }
+.footer-desc { font-size: 13.5px; color: var(--ltblue); opacity: 0.85; line-height: 1.6; max-width: 360px; }
+.footer-section h4 { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; font-weight: 600; margin-bottom: 14px; }
+.footer-section ul { list-style: none; margin: 0; padding: 0; }
+.footer-section li { margin-bottom: 8px; }
+.footer-section a { color: var(--ltblue); text-decoration: none; font-size: 13.5px; transition: color 0.2s ease; }
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid rgba(213, 227, 240, 0.15); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--ltblue); opacity: 0.7; }
+.footer-bottom a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.footer-bottom a:hover { text-decoration: underline; }
+
+::selection { background: var(--accent); color: var(--azul-dk); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero::before { font-size: 200px; top: 50px; }
+  .main { padding: 40px 24px 60px; }
+  .section { margin-bottom: 56px; }
+  .clock-strip { padding: 0 24px; }
+  .topbar-cta a:not(.primary) { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img class="topbar-logo" id="topbar-logo" alt="IEFPI" />
+      <div class="topbar-text">
+        <span class="topbar-eyebrow">Diplomado 023-26 · M5 · Semana 17</span>
+        <span class="topbar-title">Guía Interactiva · La Defensa del Proyecto Integrador</span>
+      </div>
+    </div>
+    <div class="topbar-cta">
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="primary">Inscríbete</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Semana 17 · Proyecto Integrador Final · La Defensa</div>
+  <h1 class="hero-title">Tu Plan ya está listo. Ahora toca <em>defenderlo</em>.</h1>
+  <p class="hero-lead">
+    Esta guía te prepara para los 15 minutos que cierran el diplomado: presentar tu Plan de Proyecto BI Integrado ante el comité directivo simulado y sostenerlo bajo preguntas críticas. Verifica que tus siete componentes estén completos, ensaya tu guion y entrena las objeciones con el simulador.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Formato</span>
+      <span class="hero-meta-value">15 min por estudiante</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Reparto</span>
+      <span class="hero-meta-value">8 min presentas · 7 min defiendes</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Aprobatorio</span>
+      <span class="hero-meta-value">Mínimo 60/100</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Fecha de defensa</span>
+      <span class="hero-meta-value">Semana 17 · CDMX 19:00</span>
+    </div>
+  </div>
+</section>
+
+<!-- CLOCK -->
+<div class="clock-strip">
+  <div class="clock-card">
+    <div class="clock-label">Cómo se reparten tus 15 minutos</div>
+    <div class="clock-bar">
+      <div class="clock-seg pres"><span class="cs-min">8 min</span><span class="cs-lbl">Presentas tu Plan</span></div>
+      <div class="clock-seg qa"><span class="cs-min">7 min</span><span class="cs-lbl">Defiendes bajo objeciones</span></div>
+    </div>
+    <div class="clock-note">La IA genera las objeciones, como practicaste en el Módulo 4. El comité presiona sobre todo en dos puntos: <strong>tus supuestos del ROI</strong> y <strong>tus disparadores de escalamiento</strong>.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidenav">
+    <div class="sidenav-title">En esta guía</div>
+    <ul class="sidenav-list" id="sidenav">
+      <li><a href="#anatomia" class="active">Los 7 componentes</a></li>
+      <li><a href="#checklist">Checklist · 3 frentes</a></li>
+      <li><a href="#guion">Tu guion de 8 minutos</a></li>
+      <li><a href="#simulador">Simulador de objeciones</a></li>
+      <li><a href="#preguntas">Las 5 preguntas</a></li>
+      <li><a href="#cierre">5 min antes de entrar</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <article>
+
+    <!-- ANATOMÍA -->
+    <section id="anatomia" class="section">
+      <div class="section-eyebrow">Lo que vas a defender</div>
+      <h2 class="section-title">Los 7 componentes, en orden de lectura ejecutiva</h2>
+      <p class="section-lead">Tu Plan se lee como una historia que va de la estrategia al dinero. El comité no aprueba un proyecto porque el cronograma esté bien hecho; lo aprueba porque entiende qué gana, cuánto cuesta, cuándo lo recupera y cómo crecerá. Este es el arco que debes contar.</p>
+
+      <div class="tl">
+        <div class="tl-step"><div class="tl-badge"><span class="n">1</span><span class="src">RETO 15</span></div><div class="tl-body"><div class="tl-name">Charter del proyecto<span class="tl-pts">12 pts</span></div><div class="tl-desc">El porqué estratégico. Propósito accionable, alcance dentro/fuera, stakeholders nombrados, hitos con fecha y supuestos honestos. La página que el sponsor lee primero.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n">2</span><span class="src">RETO 15</span></div><div class="tl-body"><div class="tl-name">Alineación BI–estrategia<span class="tl-pts">14 pts</span></div><div class="tl-desc">El proyecto contribuye a un objetivo estratégico real. Árbol de objetivos de 4 niveles + mapa de KPIs con fórmula, fuente, frecuencia y dueño nombrado por cada uno.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n">3</span><span class="src">RETO 15</span></div><div class="tl-body"><div class="tl-name">Gobernanza y RACI<span class="tl-pts">14 pts</span></div><div class="tl-desc">Quién decide qué. 6 roles con responsable concreto y matriz RACI sin huecos. La distinción Sponsor (decide presupuesto) vs. Dueño de Datos (firma definiciones) es clave.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n">4</span><span class="src">RETO 15</span></div><div class="tl-body"><div class="tl-name">Cronograma + bitácora ADR<span class="tl-pts">10 pts</span></div><div class="tl-desc">El cuándo. Cronograma de 3 sprints con ≥2 quick wins V-U-D en el Sprint 1, y 3 ADRs que documentan decisiones reales no triviales.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n">5</span><span class="src">RETO 16</span></div><div class="tl-body"><div class="tl-name">Dashboard de seguimiento<span class="tl-pts">16 pts</span></div><div class="tl-desc">Cómo monitoreas el proyecto (no el negocio): avance por sprint, hitos con semáforo, riesgos con prob./impacto y un indicador de salud. Sus hitos coinciden con tu Charter.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n">6</span><span class="src">RETO 16</span></div><div class="tl-body"><div class="tl-name">Hoja de ruta de escalamiento<span class="tl-pts">12 pts</span></div><div class="tl-desc">El «¿y después qué?». 3 horizontes (piloto → consolidación → ecosistema) con disparadores de escalamiento medibles y riesgo por fase.</div></div></div>
+        <div class="tl-step money"><div class="tl-badge"><span class="n">7</span><span class="src">RETO 16</span></div><div class="tl-body"><div class="tl-name">Caso de negocio · ROI / TCO / Payback<span class="tl-pts">16 pts</span></div><div class="tl-desc">El idioma de la dirección. Cálculos visibles, TCO con recurrentes, beneficios atados a un KPI de tu árbol, supuestos conservadores y payback en meses. Aquí es donde más te presionan.</div></div></div>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">El consejo del instructor</div>
+        <p>Tu Plan no necesita ser perfecto; necesita ser <strong>defendible con conocimiento de causa</strong>. Un ROI de 150% bien argumentado convence más que uno de 800% sin sustento. La honestidad metodológica le gana a la defensa rígida.</p>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section id="checklist" class="section">
+      <div class="section-eyebrow">Verifica antes de entregar</div>
+      <h2 class="section-title">Checklist interactivo de los 3 frentes</h2>
+      <p class="section-lead">Marca cada elemento conforme lo confirmes en tu documento. Tres frentes: lo que entregaste en el Reto 15, lo que cerraste en el Reto 16, y lo que necesitas para la defensa de la Semana 17.</p>
+
+      <div class="cl-tabs">
+        <button class="cl-tab active" data-panel="r15">📐 Reto 15 <span class="cl-count" id="cnt-r15">0/12</span></button>
+        <button class="cl-tab" data-panel="r16">💰 Reto 16 <span class="cl-count" id="cnt-r16">0/13</span></button>
+        <button class="cl-tab" data-panel="def">🎤 Defensa S17 <span class="cl-count" id="cnt-def">0/11</span></button>
+      </div>
+
+      <!-- PANEL R15 -->
+      <div class="cl-panel active" id="panel-r15">
+        <div class="cl-prog">
+          <span class="cl-prog-label">Componentes 1–4 · columna vertebral del Plan</span>
+          <div class="cl-prog-track"><div class="cl-prog-fill" id="bar-r15"></div></div>
+          <span class="cl-prog-pct" id="pct-r15">0%</span>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">12 pts</span><h4>Charter</h4><span class="cl-group-mini">1 página</span></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Propósito en una oración accionable</div><div class="ct-desc">Conecta con un objetivo estratégico concreto, no «mejorar la información».</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Alcance dentro vs. fuera, explícito</div><div class="ct-desc">Qué SÍ y qué NO entra al proyecto.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Stakeholders nombrados con cargo</div><div class="ct-desc">«Lic. Ana García, Contralora» — no «el equipo de Finanzas».</div><span class="ct-tag crit">trampa frecuente</span></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">4 hitos verificables con fecha</div><div class="ct-desc">Kick-off, cierre de sprints y go-live.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Supuestos y restricciones honestas</div><div class="ct-desc">Qué podría salir mal — el comité valora la honestidad.</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">14 pts</span><h4>Alineación BI–estrategia</h4><span class="cl-group-mini">1–2 páginas</span></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Marco estratégico justificado</div><div class="ct-desc">OKR / Balanced Scorecard / KPI Tree — justificado en una línea, no asumido.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Árbol de objetivos de 4 niveles</div><div class="ct-desc">Misión → 1 objetivo estratégico → 2–3 KPIs → 1–2 dashboards.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">KPIs pasan los 9 criterios SMART+CARS</div><div class="ct-desc">Entre 5 y 12 KPIs en total — no más.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cada KPI con fórmula, fuente, frecuencia y dueño</div><div class="ct-desc">Dueño nombrado (cargo + nombre).</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">14 pts</span><h4>Gobernanza y RACI</h4><span class="cl-group-mini">1 página</span></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">6 roles nombrados con cargo y responsable</div><div class="ct-desc">Los 4 canónicos + 2 propios de tu contexto.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Matriz RACI sin huecos (8–12 actividades)</div><div class="ct-desc">Un solo Accountable por fila · al menos un Responsible · máximo dos Consulted.</div></div></div>
+          <div class="cl-item" data-cl="r15"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Distinción Sponsor vs. Dueño de Datos</div><div class="ct-desc">Sponsor decide presupuesto; Dueño de Datos firma definiciones.</div><span class="ct-tag crit">pierde puntos si se confunde</span></div></div>
+        </div>
+      </div>
+
+      <!-- PANEL R16 -->
+      <div class="cl-panel" id="panel-r16">
+        <div class="cl-prog">
+          <span class="cl-prog-label">Componentes 5–7 + calidad · lo que lo vuelve defendible</span>
+          <div class="cl-prog-track"><div class="cl-prog-fill" id="bar-r16"></div></div>
+          <span class="cl-prog-pct" id="pct-r16">0%</span>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">16 pts</span><h4>Dashboard de seguimiento</h4><span class="cl-group-mini">1–2 páginas</span></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Distingue seguimiento vs. dashboard de negocio</div><div class="ct-desc">Monitoreas el proyecto (sprints, hitos, riesgos), no el margen del negocio.</div><span class="ct-tag crit">la confusión #1 del reto</span></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">≥4 bloques de monitoreo</div><div class="ct-desc">Avance por sprint · hitos con semáforo · registro de riesgos · indicador de salud.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Los hitos coinciden con tu Charter</div><div class="ct-desc">No inventes hitos nuevos: visualiza lo que ya planeaste en el Reto 15.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cada indicador con umbral de alerta accionable</div><div class="ct-desc">Tabla: nombre · qué mide · fuente · frecuencia · umbral.</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">12 pts</span><h4>Hoja de ruta de escalamiento</h4><span class="cl-group-mini">1 página</span></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">3 horizontes con salto real de alcance</div><div class="ct-desc">Piloto → consolidación (3–6 m) → ecosistema (6–18 m). No cosmético.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cada disparador de escalamiento es medible</div><div class="ct-desc">«Adopción ≥80% durante 4 semanas» — no «cuando el negocio lo pida».</div><span class="ct-tag crit">aquí presiona el comité</span></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Capacidades técnicas coherentes con tus ADRs</div><div class="ct-desc">Si en el ADR elegiste Pro, el salto a Premium aparece aquí.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Riesgo por fase + gobernanza del escalamiento</div><div class="ct-desc">Quién decide el paso de un horizonte al siguiente.</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">16 pts</span><h4>Caso de negocio · ROI / TCO / Payback</h4><span class="cl-group-mini">1–2 páginas</span></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cálculos visibles y aritméticamente correctos</div><div class="ct-desc">Muestra la fórmula, no solo el resultado. El comité revisa los números.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">TCO incluye costos recurrentes, no solo el año 1</div><div class="ct-desc">Licencias + desarrollo + capacitación + recurrente anual.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Beneficios atados a un KPI de tu árbol</div><div class="ct-desc">El beneficio del ROI mide el KPI del Reto 15. Coherencia transversal.</div></div></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Supuestos explícitos, conservadores y payback en meses</div><div class="ct-desc">Incluye el costo de NO hacer el proyecto.</div><span class="ct-tag crit">el ROI inflado es la trampa clásica</span></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts t">6 pts</span><h4>Calidad integral</h4><span class="cl-group-mini">Plan completo</span></div>
+          <div class="cl-item" data-cl="r16"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Coherencia transversal Reto 15 ↔ Reto 16</div><div class="ct-desc">Nombres, fechas, KPIs y cifras coinciden en ambas partes; narrativa de estrategia a dinero.</div></div></div>
+        </div>
+      </div>
+
+      <!-- PANEL DEFENSA -->
+      <div class="cl-panel" id="panel-def">
+        <div class="cl-prog">
+          <span class="cl-prog-label">Listo para la Semana 17 · tu preparación, no el documento</span>
+          <div class="cl-prog-track"><div class="cl-prog-fill" id="bar-def"></div></div>
+          <span class="cl-prog-pct" id="pct-def">0%</span>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts t">8 min</span><h4>Tu presentación</h4></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cronometré mi presentación: cabe en 8 minutos</div><div class="ct-desc">Pasarse de tiempo te resta minutos de defensa, donde se ganan los puntos.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Mi apertura es el propósito + el número del beneficio</div><div class="ct-desc">Big number primero, regla de los 5 segundos del Módulo 4.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Reservé ~3 min para el caso de negocio (ROI/TCO/Payback)</div><div class="ct-desc">Es el componente que más pesa en la decisión del comité.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cierro con los disparadores de escalamiento</div><div class="ct-desc">Demuestra que pensaste el «¿y después qué?».</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts">DOMINIO</span><h4>Tus números, de memoria</h4></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Puedo recitar mi ROI, TCO y payback sin leer</div><div class="ct-desc">Y explicar de dónde sale cada cifra.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Sé defender por qué mis supuestos son conservadores</div><div class="ct-desc">Ej.: «asumo que el dashboard evita 1 de cada 3 fugas detectables».</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Cada disparador de escalamiento tiene un número detrás</div><div class="ct-desc">Y sé qué pasa si no se cumple.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Conozco el costo de NO hacer el proyecto</div><div class="ct-desc">A veces es el argumento más poderoso de la defensa.</div></div></div>
+        </div>
+
+        <div class="cl-group">
+          <div class="cl-group-head"><span class="cl-group-pts r">7 min</span><h4>Mentalidad para las preguntas</h4></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Ensayé las 5 preguntas casi seguras (abajo)</div><div class="ct-desc">Respuesta concreta y breve para cada una, máx. 60 segundos.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Practiqué con el simulador de objeciones</div><div class="ct-desc">Al menos una ronda completa de cada audiencia del comité.</div></div></div>
+          <div class="cl-item" data-cl="def"><div class="cl-box"><svg viewBox="0 0 16 16"><polyline points="2,8 6,12 14,3"/></svg></div><div class="cl-text"><div class="ct-title">Sé ceder con elegancia donde la observación es válida</div><div class="ct-desc">Honestidad metodológica &gt; defensa rígida. Ceder bien suma puntos.</div></div></div>
+        </div>
+
+        <div class="cl-banner" id="def-banner">
+          <span class="cb-ico">🎓</span>
+          <div class="cb-text"><strong>Estás listo para entrar.</strong> Completaste tu preparación para la defensa. Respira, confía en tu Plan y recuerda: defendible &gt; perfecto.</div>
+        </div>
+      </div>
+
+      <span class="cl-reset" id="resetAll">↺ Reiniciar todos los checklists</span>
+    </section>
+
+    <!-- GUION -->
+    <section id="guion" class="section">
+      <div class="section-eyebrow">Estructura sugerida</div>
+      <h2 class="section-title">Tu guion de 8 minutos</h2>
+      <p class="section-lead">No leas tu Plan en orden de documento. Cuéntalo como un argumento de inversión: empieza por el problema y el número, y termina por cómo crece. Esta es una repartición de tiempo que funciona.</p>
+
+      <div class="tl">
+        <div class="tl-step"><div class="tl-badge"><span class="n" style="font-size:13px">0:00</span><span class="src">→ 1:30</span></div><div class="tl-body"><div class="tl-name">El gancho: problema + número</div><div class="tl-desc">«Brillaq pierde $5.4M al año en margen de Marketplace que se detecta 4 semanas tarde.» Propósito del Charter + la cifra que duele. Sin preámbulo técnico.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n" style="font-size:13px">1:30</span><span class="src">→ 3:00</span></div><div class="tl-body"><div class="tl-name">La estrategia y el KPI</div><div class="tl-desc">Cómo tu proyecto se conecta a un objetivo real (árbol de objetivos) y cuál es el KPI que mueves. Menciona gobernanza solo lo justo: quién decide y quién es dueño del dato.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n" style="font-size:13px">3:00</span><span class="src">→ 5:00</span></div><div class="tl-body"><div class="tl-name">El plan de ejecución</div><div class="tl-desc">Cronograma de sprints con tus 2 quick wins, y muestra tu dashboard de seguimiento: «así sé que el proyecto avanza». Un ADR controvertido bien explicado impresiona.</div></div></div>
+        <div class="tl-step money"><div class="tl-badge"><span class="n" style="font-size:13px">5:00</span><span class="src">→ 7:30</span></div><div class="tl-body"><div class="tl-name">El dinero: ROI / TCO / Payback</div><div class="tl-desc">El corazón de la defensa. Cálculo visible, supuestos conservadores, payback en meses y el costo de no actuar. Habla en pesos y en tiempo, despacio.</div></div></div>
+        <div class="tl-step"><div class="tl-badge"><span class="n" style="font-size:13px">7:30</span><span class="src">→ 8:00</span></div><div class="tl-body"><div class="tl-name">El cierre: cómo crece</div><div class="tl-desc">Tus 3 horizontes en una frase cada uno y el disparador que justifica el siguiente paso. Cierra invitando preguntas con seguridad.</div></div></div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Regla de oro del tiempo</div>
+        <p>Si te pasas de los 8 minutos, te comes tus propios minutos de defensa — y la defensa es donde se ganan los puntos. Ensaya con cronómetro hasta que cierres en <strong>7:45</strong> con holgura.</p>
+      </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section id="simulador" class="section">
+      <div class="section-eyebrow">Entrena las objeciones</div>
+      <h2 class="section-title">Simulador de preguntas del comité</h2>
+      <p class="section-lead">Como en el Módulo 4, el comité está compuesto por audiencias distintas que presionan diferente. Elige a quién te enfrentas, recibe una objeción al azar, intenta responderla en voz alta dentro de los 60 segundos, y luego revela la pista de cómo blindar tu respuesta.</p>
+
+      <div class="sim">
+        <div class="sim-timer" id="simTimer" style="opacity:0"><span class="dot"></span><span id="simTime">0:60</span></div>
+        <div class="sim-top">
+          <div class="sim-avatar" id="simAvatar">💼</div>
+          <div>
+            <div class="sim-who" id="simWho">Comité Directivo</div>
+            <div class="sim-role" id="simRole">Elige una audiencia para empezar</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <button class="sim-filter active" data-aud="all">🎲 Todo el comité</button>
+          <button class="sim-filter" data-aud="cfo">💰 CFO · finanzas</button>
+          <button class="sim-filter" data-aud="cto">⚙️ Líder técnico</button>
+          <button class="sim-filter" data-aud="sponsor">🎯 Sponsor · negocio</button>
+        </div>
+
+        <div class="sim-stage">
+          <div class="sim-qlabel" id="simQLabel">Pregunta crítica</div>
+          <div class="sim-question" id="simQuestion">Pulsa «Lanzar objeción» para que el comité te haga su primera pregunta.</div>
+          <div class="sim-hint" id="simHint">
+            <div class="sim-hint-label">Cómo blindar tu respuesta</div>
+            <p id="simHintText"></p>
+          </div>
+        </div>
+
+        <div class="sim-actions">
+          <button class="sim-btn primary" id="simNext">🔥 Lanzar objeción</button>
+          <button class="sim-btn ghost" id="simReveal">💡 Ver pista</button>
+          <span class="sim-counter" id="simCounter"></span>
+        </div>
+      </div>
+
+      <div class="warn">
+        <div class="callout-title">No memorices respuestas, entrena criterio</div>
+        <p>El comité simulado distingue de inmediato una respuesta recitada de una pensada. Usa el simulador para identificar <strong>dónde dudas</strong>, vuelve a tu Plan, y asegúrate de tener un número o un supuesto que respalde cada respuesta.</p>
+      </div>
+    </section>
+
+    <!-- 5 PREGUNTAS -->
+    <section id="preguntas" class="section">
+      <div class="section-eyebrow">El consejo más valioso</div>
+      <h2 class="section-title">Las 5 preguntas casi seguras del comité</h2>
+      <p class="section-lead">Hay cinco preguntas que el comité simulado repite generación tras generación. Practica una respuesta concreta y breve para cada una — máximo 60 segundos. Toca cada tarjeta para ver cómo enfocarla.</p>
+
+      <div class="q5-grid">
+        <div class="q5"><div class="q5-head"><div class="q5-num">1</div><div class="q5-q">«¿Cómo justificas que este KPI sea el adecuado y no otro?»</div><svg class="q5-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="q5-body"><div class="q5-inner"><div class="a-label">Cómo enfocarla</div><p>Remítete a tu árbol de objetivos: el KPI no salió de tu intuición, baja del objetivo estratégico. Nombra el dueño del KPI y la decisión que habilita. «Mido margen por canal porque el objetivo 2026 es margen consolidado ≥44%, y el CFO es su dueño.»</p></div></div></div>
+        <div class="q5"><div class="q5-head"><div class="q5-num">2</div><div class="q5-q">«Tu ROI me parece optimista. ¿De dónde sale ese beneficio?»</div><svg class="q5-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="q5-body"><div class="q5-inner"><div class="a-label">Cómo enfocarla</div><p>Muestra el supuesto explícito y conservador, no el resultado. «Asumo que el dashboard evita 1 de cada 3 fugas de margen detectables — es conservador.» Ata el beneficio a un KPI de tu árbol y recuerda el costo de no hacerlo. Un ROI honesto defendido gana al inflado.</p></div></div></div>
+        <div class="q5"><div class="q5-head"><div class="q5-num">3</div><div class="q5-q">«¿Cuándo y con qué evidencia escalas a la siguiente fase?»</div><svg class="q5-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="q5-body"><div class="q5-inner"><div class="a-label">Cómo enfocarla</div><p>Da el disparador medible, no una intención. «Escalo a H2 cuando la adopción del comité supere 80% durante 4 semanas seguidas.» Nombra quién toma esa decisión. Escalar sin disparador es voluntarismo, y el comité lo castiga.</p></div></div></div>
+        <div class="q5"><div class="q5-head"><div class="q5-num">4</div><div class="q5-q">«¿Qué pasa si tu supuesto principal resulta falso?»</div><svg class="q5-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="q5-body"><div class="q5-inner"><div class="a-label">Cómo enfocarla</div><p>Demuestra que ya lo pensaste: recurre a tus ADRs y a tu registro de riesgos. Da el escenario inferior y por qué el proyecto sigue siendo viable («aún con la mitad del beneficio, el payback es de 7 meses»). Ceder con elegancia donde la observación es válida suma, no resta.</p></div></div></div>
+        <div class="q5"><div class="q5-head"><div class="q5-num">5</div><div class="q5-q">«¿Por qué este proyecto y no otro con el mismo presupuesto?»</div><svg class="q5-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="q5-body"><div class="q5-inner"><div class="a-label">Cómo enfocarla</div><p>Vuelve al alineamiento estratégico y al payback corto. Este proyecto ataca un objetivo prioritario de la organización, recupera la inversión en meses y deja una hoja de ruta para crecer. El costo de no hacerlo (la brecha que sigue perdiéndose) es tu argumento de cierre.</p></div></div></div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="cierre" class="section">
+      <div class="section-eyebrow">5 minutos antes de entrar</div>
+      <h2 class="section-title">Lo último que debes recordar</h2>
+      <div class="grid-2">
+        <div class="note" style="margin:0;">
+          <div class="callout-title">Tu ventaja</div>
+          <p>Tú conoces tu caso mejor que nadie en la sala. Elegiste tus datos, tu sector, tus supuestos. El comité solo tiene el documento; tú tienes el contexto. Esa asimetría juega a tu favor si te sostienes en tus números.</p>
+        </div>
+        <div class="error" style="margin:0;">
+          <div class="callout-title">Las dos zonas de presión</div>
+          <p>El comité siempre aprieta en lo mismo: <strong>tus supuestos del ROI</strong> y <strong>tus disparadores de escalamiento</strong>. Si tienes blindados esos dos frentes, el resto de la defensa fluye.</p>
+        </div>
+        <div class="concept" style="margin:0;">
+          <div class="callout-title">Si te quedas en blanco</div>
+          <p>Respira y vuelve a tu árbol de objetivos. Casi cualquier pregunta del comité se contesta remontando a: qué objetivo persigues, qué KPI lo mide y qué decisión habilita. Es tu mapa de regreso.</p>
+        </div>
+        <div class="callout" style="margin:0;">
+          <div class="callout-title">La meta real</div>
+          <p>No buscas un Plan perfecto. Buscas un Plan <strong>defendible con conocimiento de causa</strong>. Cede donde la crítica es válida, sostente donde tienes datos, y demuestra que entiendes tu propio proyecto. Eso es lo que el comité califica.</p>
+        </div>
+      </div>
+
+      <div class="concept" style="background:linear-gradient(135deg,var(--azul-dk),var(--azul-deep));border-left-color:var(--accent);margin-top:24px;">
+        <div class="callout-title" style="color:var(--accent);">Cierre del Módulo 5</div>
+        <p style="color:var(--ltblue);">Aprobar el Plan completo con 60/100 te da tu <strong style="color:#E8C16A;">Certificado de competencias digital con tecnología blockchain</strong>.</p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" id="footer-logo" alt="IEFPI" />
+          <div class="footer-brand-text">
+            <span class="footer-brand-name">IEFPI · Grupo Avance</span>
+            <span class="footer-brand-tag">Instituto en Educación y Formación Profesional Integral</span>
+          </div>
+        </div>
+        <p class="footer-desc">Esta guía interactiva forma parte del Diplomado 023-26 en Storytelling y Visualización de Datos con IA y Power BI. Recurso de preparación para la defensa del Proyecto Integrador Final, producido bajo identidad institucional IEFPI.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Diplomado</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Inscríbete a la 2ª gen</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Calendario académico</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Plan de estudios</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Claustro docente</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></li>
+          <li>WhatsApp: 55 31 19 83 55</li>
+          <li>Tel: 55 90 39 28 15</li>
+          <li>Torrente 62, Álvaro Obregón, CDMX</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        Recurso instruccional · Módulo 5 · Semana 17 · La Defensa<br/>
+        Proyecto Integrador Final · Defensa ante comité directivo simulado
+      </div>
+      <div>
+        Diplomado 023-26 · 2ª Generación 2026<br/>
+        © Instituto en Educación y Formación Profesional Integral · <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const IEFPI_LOGO = "data:image/jpeg;base64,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Q3+F4Decsbwu2P4pICx/vV6nNrv/AAbI/toxfatZ0/xj+zD4ov8A7/2QPeaNDMe4Ci7i8v6R24H+zX8ruleJ9C1of8Sy6jlP90HDf98nBreDj6V6kMowc17XBzcL9absvu1j+ByPH14+5XjzeUl/TP6eLj/g3c+FXxpiN5+wh+1l8O/iI0vMFhqEy2V23oP9HluTn6wr+FeFeNP+DY7/AIK6+FA76R4N0XxFGvRtM1y1+Yey3JgNfz9hUEgmUDevRsfMPoe1e5eDv2m/2lPh4qJ4A+InijRFj+4LDWLy3C/QJKAKv6pmUPgxEZf4of8AyLX5C9vg5fFSa9H/AJo+7Nd/4Ia/8FbPDspgvfgT4imIOM2htblfzinYV+fPxr+Bfxj/AGcPiHd/Cb48+GdQ8JeJLFIpJ9O1KLyZ0SZd0bY5BVl5UgkGvqvQv+Crv/BTTw1ALbR/j546jRRgB9anmwP+2jNXyZ8YfjV8Xf2g/H938VPjl4l1Hxb4jvljSfUtUna4uHSFQkalm/hRRhVGAB0FdWFWO5/9pcOX+7e/4mNf6tyfub387HmNFFJkCvROMWiq891BbRmW4dY1HdjgCvP9Y+KPhbSwVhlN1IP4YRkfmeK5MVj8Nho81eoorz/yN6OGq1XalG/oej5Arm9f8V6J4ch36nMFb+GNeXP0H+RXgGufFnxBqWYdMC2UR4+X5nx/vdvwAry+WWWeQzTsXduSWOSa+IzPjulBOGBjzPu9F8lv+R9Bg+HJv3sQ7Lsv6sek+KvidrGu7rTTs2lqeMKfnYe5/oK8yoor85xuPr4up7XETu/y9FsvkfVYfDUqEeSlGyCiiiuM3CiiigAooooAKKKKACiiigD/1/8AP/ooooAKKKKACiiigAooooAKKKKACiiigAooooAUEg5HGK6bT/GfijSwFs72UKOisdw/Js1zFFbUcRVovmpTcX5O35GdSlCatOKa9D1O1+L3iuD/AFwhm/3kx/IityL41Xy/66wjb/dcj+hrxCivXpcTZpT0jXfzs/zRxTyjBy3pr5afke9f8LuP/QN/8i//AGNRyfG2Uj91pwH1l/8Asa8Jord8XZt/z+/8lj/kZ/2Jgv8An3+L/wAz2K4+M2uuuLW1gj+uW/qK5u8+JvjG7GwXXlL6RqF/pmuBorjrcQZjV0nXl8nb8rG9PLMLD4aa+4uXmoX+oSebfzPM3q7Fqp0UV5MpOTvJ6nakkrIKKKKkYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//Q/wA/+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//0f8AP/ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9k=";
+document.getElementById('topbar-logo').src = IEFPI_LOGO;
+document.getElementById('footer-logo').src = IEFPI_LOGO;
+
+/* ───── progress bar ───── */
+const progress = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  progress.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, { passive: true });
+
+/* ───── sidenav active on scroll ───── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidenav-list a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.sidenav-list a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+sections.forEach(s => observer.observe(s));
+
+/* ───── checklist tabs ───── */
+const tabs = document.querySelectorAll('.cl-tab');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.cl-panel').forEach(p => p.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('panel-' + t.dataset.panel).classList.add('active');
+}));
+
+/* ───── checklist state ───── */
+const groups = { r15: [], r16: [], def: [] };
+document.querySelectorAll('.cl-item').forEach(item => {
+  groups[item.dataset.cl].push(item);
+  item.addEventListener('click', () => {
+    item.classList.toggle('done');
+    updateBars();
+  });
+});
+function updateBars() {
+  ['r15', 'r16', 'def'].forEach(cl => {
+    const items = groups[cl];
+    const done = items.filter(i => i.classList.contains('done')).length;
+    const total = items.length;
+    const pct = Math.round(done / total * 100);
+    document.getElementById('bar-' + cl).style.width = pct + '%';
+    document.getElementById('pct-' + cl).textContent = pct + '%';
+    document.getElementById('cnt-' + cl).textContent = done + '/' + total;
+  });
+  const allDef = groups.def.every(i => i.classList.contains('done'));
+  document.getElementById('def-banner').classList.toggle('show', allDef);
+}
+updateBars();
+document.getElementById('resetAll').addEventListener('click', () => {
+  document.querySelectorAll('.cl-item').forEach(i => i.classList.remove('done'));
+  updateBars();
+});
+
+/* ───── 5 questions accordion ───── */
+document.querySelectorAll('.q5-head').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+
+/* ───── simulator ───── */
+const QUESTIONS = [
+  { aud:'cfo', q:'Tu ROI de 335% me parece inverosímil. ¿De dónde sacas ese beneficio?', h:'Muestra el <span class="trap">supuesto explícito y conservador</span>, no el resultado. «Asumo que el dashboard evita 1 de cada 3 fugas detectables.» Ata el beneficio a un KPI de tu árbol y trae el costo de no actuar.' },
+  { aud:'cfo', q:'Tu TCO solo muestra el año 1. ¿Y los costos recurrentes de los años siguientes?', h:'El TCO debe incluir <span class="trap">recurrentes</span>: licencias anuales, soporte, mantenimiento del modelo. Si solo muestras el año 1, el comité asume que no entiendes el costo total de propiedad.' },
+  { aud:'cfo', q:'¿En cuántos meses recupero la inversión y qué pasa si el beneficio es la mitad?', h:'Da el payback en meses y un escenario inferior defendible: «aún con la mitad del beneficio, el payback es de 7 meses». Demuestra que el caso resiste un supuesto pesimista.' },
+  { aud:'cfo', q:'¿Por qué debería aprobar este proyecto y no otro con el mismo presupuesto?', h:'Alineamiento estratégico + payback corto + el costo de no hacerlo. Este proyecto ataca un objetivo prioritario y recupera la inversión en meses. Habla en pesos y en tiempo.' },
+  { aud:'cto', q:'Elegiste Power BI Pro en un ADR. ¿Por qué no Premium desde el inicio?', h:'Remítete a tu <span class="trap">ADR</span>: contexto (presupuesto Q3 limitado), alternativas evaluadas y la consecuencia (limitaciones en datasets grandes hasta Q1 2027). Un ADR bien documentado convierte una crítica en un punto a favor.' },
+  { aud:'cto', q:'Tu dashboard de seguimiento se parece a un dashboard de negocio. ¿Cuál es la diferencia?', h:'El de negocio (margen, ventas) es el <span class="trap">producto</span> del proyecto. El de seguimiento monitorea que el proyecto avance: sprints, hitos, riesgos, salud. Es la confusión #1 del reto — ten clara la distinción.' },
+  { aud:'cto', q:'¿Cómo garantizas la gobernanza de las definiciones cuando escales a 20+ usuarios?', h:'Es el riesgo de tu Horizonte 3. Nombra al Steward de datos como responsable de las definiciones y el modelo semántico certificado como capacidad técnica. Conecta con tu hoja de ruta.' },
+  { aud:'cto', q:'Tus quick wins del Sprint 1, ¿realmente cumplen la regla V-U-D?', h:'Visible, Útil, Demostrable. Da el ejemplo concreto: «reporte top 10 SKUs» se ve, sirve al área y se puede demostrar en la primera demo. Si no cumple los tres, no es quick win.' },
+  { aud:'sponsor', q:'¿Cómo sé que el área realmente va a usar este dashboard y no lo ignorará?', h:'Tu disparador de escalamiento ya lo responde: «adopción ≥80% del comité durante 4 semanas». Es tu métrica de adopción medible, no una promesa. Y los usuarios están nombrados en tu RACI.' },
+  { aud:'sponsor', q:'¿Quién es responsable si los datos del dashboard resultan incorrectos?', h:'Tu matriz <span class="trap">RACI</span>: el Dueño de Datos firma las definiciones (Accountable de la calidad), el Analista BI construye (Responsible). Distingue claramente Sponsor (presupuesto) de Dueño de Datos (definiciones).' },
+  { aud:'sponsor', q:'Tu KPI principal, ¿de verdad mide lo que le importa a la dirección?', h:'Baja desde tu árbol de objetivos: el KPI no es intuición tuya, deriva del objetivo estratégico 2026. Nómbralo con su dueño y la decisión que habilita. La trazabilidad misión→KPI es tu defensa.' },
+  { aud:'sponsor', q:'¿Y después del piloto, qué? No quiero un dashboard que se quede estancado.', h:'Tus 3 horizontes con disparadores medibles. Piloto → consolidación → ecosistema, cada salto justificado por evidencia concreta y con un responsable que decide el paso. Escalar sin disparador es voluntarismo.' }
+];
+const AUD_INFO = {
+  cfo: { who:'CFO', role:'Director de Finanzas · obsesionado con los números', ico:'💰' },
+  cto: { who:'Líder Técnico', role:'Dueño de la arquitectura · revisa cada decisión', ico:'⚙️' },
+  sponsor: { who:'Sponsor del Negocio', role:'Patrocina el proyecto · le importa la adopción', ico:'🎯' },
+  all: { who:'Comité Directivo', role:'Todas las audiencias · objeciones al azar', ico:'💼' }
+};
+let curAud = 'all', pool = [], curQ = null, askedCount = 0, timerId = null, timeLeft = 60;
+function buildPool() {
+  pool = curAud === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.aud === curAud);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+}
+buildPool();
+const elQ = document.getElementById('simQuestion'), elHint = document.getElementById('simHint'),
+      elHintTxt = document.getElementById('simHintText'), elWho = document.getElementById('simWho'),
+      elRole = document.getElementById('simRole'), elAvatar = document.getElementById('simAvatar'),
+      elCounter = document.getElementById('simCounter'), elTimer = document.getElementById('simTimer'),
+      elTime = document.getElementById('simTime'), elQLabel = document.getElementById('simQLabel');
+document.querySelectorAll('.sim-filter').forEach(f => {
+  f.addEventListener('click', () => {
+    document.querySelectorAll('.sim-filter').forEach(x => x.classList.remove('active'));
+    f.classList.add('active');
+    curAud = f.dataset.aud; buildPool(); askedCount = 0;
+    const info = AUD_INFO[curAud];
+    elWho.textContent = info.who; elRole.textContent = info.role; elAvatar.textContent = info.ico;
+    elQ.textContent = 'Pulsa «Lanzar objeción» para empezar con esta audiencia.';
+    elHint.classList.remove('show'); elCounter.textContent = ''; stopTimer();
+  });
+});
+function stopTimer() { clearInterval(timerId); timerId = null; elTimer.style.opacity = '0'; }
+function startTimer() {
+  timeLeft = 60; elTimer.style.opacity = '1'; elTimer.classList.remove('warn'); renderTime();
+  clearInterval(timerId);
+  timerId = setInterval(() => { timeLeft--; renderTime(); if (timeLeft <= 15) elTimer.classList.add('warn'); if (timeLeft <= 0) stopTimer(); }, 1000);
+}
+function renderTime() { elTime.textContent = Math.floor(timeLeft/60) + ':' + String(timeLeft%60).padStart(2,'0'); }
+document.getElementById('simNext').addEventListener('click', () => {
+  if (pool.length === 0) buildPool();
+  curQ = pool.pop(); askedCount++;
+  const info = AUD_INFO[curQ.aud];
+  elWho.textContent = info.who; elRole.textContent = info.role; elAvatar.textContent = info.ico;
+  elQLabel.textContent = 'Pregunta crítica · ' + info.who;
+  elQ.textContent = '«' + curQ.q + '»';
+  elHint.classList.remove('show'); elHintTxt.innerHTML = curQ.h;
+  elCounter.textContent = 'Objeción #' + askedCount; startTimer();
+});
+document.getElementById('simReveal').addEventListener('click', () => {
+  if (!curQ) return; elHint.classList.add('show'); stopTimer();
+});
+</script>
+</body>
+</html>
